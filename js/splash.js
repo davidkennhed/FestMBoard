@@ -90,7 +90,7 @@
         splash.addEventListener("animationend", (event) => {
             if (event.animationName === "splashWipeAway") splash.remove();
         });
-        setTimeout(() => splash.remove(), 1400);
+        setTimeout(() => splash.remove(), 900);
         introDone();
     }
 

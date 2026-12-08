@@ -47,7 +47,7 @@ test("splash remains until the wipe finishes, ignoring the leading edge animatio
 test("splash is removed by the fallback if the animation does not finish", () => {
     const splash = createSplash();
     splash.timers.filter((timer) => timer.delay === 2000).at(-1).callback();
-    splash.timers.find((timer) => timer.delay === 1400).callback();
+    splash.timers.find((timer) => timer.delay === 900).callback();
     assert.equal(splash.removed, 1);
 });
 

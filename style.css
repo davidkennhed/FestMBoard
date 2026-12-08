@@ -77,7 +77,7 @@
 }
 
 #splash.splash-hidden .splash-content {
-    animation: splashWipeAway 0.9s ease-in forwards;
+    animation: splashWipeAway 0.6s ease-in forwards;
 }
 
 #splash.splash-hidden .splash-content::after {
@@ -85,7 +85,7 @@
     position: absolute;
     inset: 0;
     background: var(--swatch1);
-    animation: splashWipeCover 0.9s ease-in forwards;
+    animation: splashWipeCover 0.6s ease-in forwards;
 }
 
 #splash.splash-hidden::after {
@@ -93,7 +93,7 @@
     position: absolute;
     inset: 0;
     background: var(--swatch2);
-    animation: splashWipeSecond 0.5s ease-in 0.4s both;
+    animation: splashWipeSecond 0.35s ease-in 0.25s both;
 }
 
 @keyframes splashWipeCover {
