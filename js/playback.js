@@ -11,7 +11,14 @@ window.FestmBoard.createPlayback = function createPlayback({ showError, getSetti
     });
     const playingSounds = new Set();
     const fadingSounds = new Set();
+    const silenceButton = document.getElementById("silenceButton");
     let activeSound = null;   // last sound played — what the spacebar toggles
+
+    function updateSilenceButton() {
+        silenceButton.hidden = playingSounds.size === 0 && fadingSounds.size === 0;
+    }
+
+    silenceButton.addEventListener("click", () => stopOtherSounds(null));
 
     function playSound(sound, fromTime) {
         if (!document.getElementById("polyMode").checked) stopOtherSounds(sound);
@@ -26,6 +33,7 @@ window.FestmBoard.createPlayback = function createPlayback({ showError, getSetti
             if (sound.playAttempt !== attempt) return;
             playingSounds.delete(sound);
             sound.button.classList.remove("playing");
+            updateSilenceButton();
             getSettings().updatePlayPauseIcon();
             console.error("Could not play sound:", sound.name, error);
             showError(window.FestmBoard.language.t("Could not play sound: {0}", sound.name));
@@ -34,6 +42,7 @@ window.FestmBoard.createPlayback = function createPlayback({ showError, getSetti
         sound.button.classList.add("playing");
         playingSounds.delete(sound);
         playingSounds.add(sound);
+        updateSilenceButton();
         activeSound = sound;   // remember it for the spacebar toggle
 
         getSettings().refreshPlayhead(); // start animating if this is the sound shown in settings
@@ -64,6 +73,7 @@ window.FestmBoard.createPlayback = function createPlayback({ showError, getSetti
             if (resetTo != null) sound.audio.currentTime = resetTo; // null → pause in place (no rewind)
             sound.fading = false;               // ← fade finished, safe again
             fadingSounds.delete(sound);
+            updateSilenceButton();
 
             // The playhead loop has already stopped, so redraw the playhead here
             // to reflect the new (rewound) position — only if this sound is on screen.
@@ -85,6 +95,14 @@ window.FestmBoard.createPlayback = function createPlayback({ showError, getSetti
         } else {
             fadeOutAndStop(sound, resetTo, fadeDuration);
         }
+        updateSilenceButton();
+        getSettings().updatePlayPauseIcon();
+    }
+
+    function finishSound(sound) {
+        playingSounds.delete(sound);
+        sound.button.classList.remove("playing");
+        updateSilenceButton();
         getSettings().updatePlayPauseIcon();
     }
 
@@ -120,11 +138,12 @@ window.FestmBoard.createPlayback = function createPlayback({ showError, getSetti
         sound.playAttempt = (sound.playAttempt ?? 0) + 1;
         clearTimeout(sound.fadeTimeout);
         sound.audio.pause();
+        updateSilenceButton();
     }
 
     return {
         audioContext, masterGain, playingSounds, playSound, stopSound,
-        stopOtherSounds, togglePlayPause, forgetSound,
+        stopOtherSounds, togglePlayPause, forgetSound, finishSound,
         get activeSound() { return activeSound; }
     };
 }

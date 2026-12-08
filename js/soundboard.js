@@ -296,9 +296,7 @@ window.FestmBoard.createSoundboard = function createSoundboard({ playback, stora
                 stopSound(sound, sound.startTime ?? 0, true);
                 return;
             }
-            playingSounds.delete(sound);
-            button.classList.remove("playing");
-            getSettings().updatePlayPauseIcon();
+            playback.finishSound(sound);
         });
 
         sound.audio.addEventListener("loadedmetadata", () => {

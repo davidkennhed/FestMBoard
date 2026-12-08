@@ -311,22 +311,33 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 }
 
 .toolbar-buttons button,
+#silenceButton,
 #settingsTitle {
     font-family: var(--font-heading);
 }
 
-.toolbar-buttons button {
+.toolbar-buttons button,
+#silenceButton {
+    --toolbar-hover-background: color-mix(in srgb, var(--swatch1) 85%, black);
     background-color: var(--swatch1);
     border: 4px solid #000;
     box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.95);
 }
 
-.toolbar-buttons button:hover:not(:disabled) {
+#silenceButton {
+    height: 40px;
+    padding-block: 0;
+}
+
+.toolbar-buttons button:hover:not(:disabled),
+#silenceButton:hover:not(:disabled) {
     background-color: var(--toolbar-hover-background);
 }
 
 .toolbar-buttons.light-text button,
-.toolbar-buttons.light-text-hover button:hover:not(:disabled) {
+.toolbar-buttons.light-text-hover button:hover:not(:disabled),
+#silenceButton.light-text,
+#silenceButton.light-text-hover:hover:not(:disabled) {
     color: #fff;
 }
 
@@ -336,6 +347,7 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 }
 
 .toolbar-buttons button,
+#silenceButton:not([hidden]),
 #globalSettingsButton,
 .controlButton,
 #waveformZoom button {

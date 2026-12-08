@@ -479,13 +479,15 @@
         const lightStrongText = needsLightText(
             getComputedStyle(document.documentElement).getPropertyValue("--accent-strong"));
         toolbarButtons.classList.toggle("light-text", lightText);
+        document.getElementById("silenceButton").classList.toggle("light-text", lightText);
         document.documentElement.classList.toggle("light-accent", lightText);
         document.documentElement.classList.toggle("light-accent-strong", lightStrongText);
         document.getElementById("searchButton").classList.toggle("light-icon", lightText);
         filterButton.classList.toggle("light-icon", lightText);
         globalSettingsButton.classList.toggle("light-icon", lightText);
-        toolbarButtons.classList.toggle("light-text-hover",
-            needsLightText(getComputedStyle(toolbarButtons).getPropertyValue("--toolbar-hover-background")));
+        const lightHoverText = needsLightText(getComputedStyle(toolbarButtons).getPropertyValue("--toolbar-hover-background"));
+        toolbarButtons.classList.toggle("light-text-hover", lightHoverText);
+        document.getElementById("silenceButton").classList.toggle("light-text-hover", lightHoverText);
         if (soundboard) {
             for (const button of document.querySelectorAll("#soundboard .sound-button")) {
                 soundboard.updateTextColor(button);
@@ -506,7 +508,7 @@
 
         // Don't hijack space while typing a name or in a text field
         const t = event.target;
-        if (document.getElementById("deleteDialog").open || document.getElementById("importDialog").open || globalSettings.contains(t) || colourDialog.contains(t) || t === globalSettingsButton || t.id === "searchButton" || t.classList.contains("sound-editor")) return;
+        if (document.getElementById("deleteDialog").open || document.getElementById("importDialog").open || globalSettings.contains(t) || colourDialog.contains(t) || t === globalSettingsButton || t.id === "searchButton" || t.id === "silenceButton" || t.classList.contains("sound-editor")) return;
         if (t.isContentEditable || t.tagName === "TEXTAREA" ||
             (t.tagName === "INPUT" && t.type !== "range")) return;
 

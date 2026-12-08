@@ -1,6 +1,7 @@
 window.FestmBoard.language = (() => {
     const swedish = {
         "Add sound": "Lägg till ljud",
+        "SILENCE": "TYSTNAD",
         "Add divider": "Lägg till avdelare",
         "Import soundboard": "Importera soundboard",
         "Import soundboard?": "Importera soundboard?",
@@ -92,6 +93,7 @@ window.FestmBoard.language = (() => {
     };
 
     const staticText = {
+        "#silenceButton": "SILENCE",
         "#addSoundButton span:last-child": "Add sound",
         "#addDividerButton span": "Add divider",
         "#importButton span": "Import soundboard",

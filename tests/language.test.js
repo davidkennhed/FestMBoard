@@ -44,6 +44,7 @@ test("language switching updates static text, accessible labels and dynamic text
     language.apply("sv");
     assert.equal(document.documentElement.lang, "sv");
     assert.equal(document.querySelector("#addSoundButton span:last-child").textContent, "Lägg till ljud");
+    assert.equal(document.querySelector("#silenceButton").textContent, "TYSTNAD");
     assert.equal(document.querySelector("#soundSearch").getAttribute("aria-label"), "Sök ljud");
     assert.equal(document.querySelector("#playbackSpeed").getAttribute("aria-label"), "Uppspelningshastighet");
     assert.equal(document.querySelector("#deleteDialogTitle").textContent, "Ta bort ljud?");
@@ -73,6 +74,7 @@ test("language switching updates static text, accessible labels and dynamic text
 
     language.apply("en");
     assert.equal(document.documentElement.lang, "en");
+    assert.equal(document.querySelector("#silenceButton").textContent, "SILENCE");
     assert.equal(category.getAttribute("aria-label"), "Rename category Music");
     assert.equal(category.getAttribute("placeholder"), "Category");
     assert.equal(document.querySelector("#soundSearch").getAttribute("aria-label"), "Search sounds");

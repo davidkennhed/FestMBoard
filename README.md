@@ -48,6 +48,7 @@ Klicka på "Add sound" och välj en eller flera ljudfiler i MP3-, WAV-, FLAC- el
 ### Spela upp
 
 - Klicka på en ruta för att spela. Klicka igen för att stoppa just det ljudet.
+- Knappen "SILENCE" bredvid logotypen visas när ljud spelas eller tonas ut och stoppar alla ljud direkt.
 - Mellanslag spelar och pausar det ljud som senast markerades.
 
 ### Globala inställningar
