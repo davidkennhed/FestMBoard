@@ -37,7 +37,7 @@ Filerna laddas i ordning via `index.html`.
 
 ### Importera hel soundboard
 
-Vill du kolla att allt fungerar, eller bara gillade ljuden jag använde på n0g, kan du importera mina ljud genom att klicka på "Import soundboard" och använda den här filen --> (https://drive.google.com/file/d/10w5BXdDmMWBXy4cwWA6dvzK_dyUnakcF/view?usp=sharing).
+Vill du kolla att allt fungerar, eller bara gillade ljuden jag använde på n0g, kan du importera mina ljud genom att klicka på "Import soundboard" och använda den här filen --> [davids-soundboard](https://drive.google.com/file/d/10w5BXdDmMWBXy4cwWA6dvzK_dyUnakcF/view?usp=sharing).
 Vill du kika på Matildas (lmj100000) soundboard från n0g 2026 så finns den här --> [n0g_2026_sounds](https://drive.google.com/file/d/1i6Ln0mmN9tE5_KWUJ_tafdwzK-pmKebv/view?usp=drive_link).
 (HUGE SHOUTOUT TILL LMJ för att jag kunde använda hennes kod som språngbräda!!!)
 
