@@ -5,7 +5,7 @@ En soundboard som körs direkt i webbläsaren (jag använder Chrome).
 ## Hur man kör
 
 ### index.html
-Lättast är att bara öppna `index.html` i webbläsaren. Till de som inte gjort iprogen ännu, så bertyder det att högerklicka på filen `index.html`, tryck `Copy path` och klistra in i URL:boxen i Chrome.
+Lättast är att bara öppna `index.html` i webbläsaren. Till de som inte gjort iprogen ännu, så betyder det att högerklicka på filen `index.html`, tryck `Copy path` och klistra in i URL:boxen i Chrome.
 
 ### Kör på localhost
 
@@ -17,7 +17,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Öppna sedan [http://localhost:8000](http://localhost:8000) i webbläsaren.
-Stoppa servern med Ctrl+C i terminalen.
+Stoppa servern med Ctrl+C / Cmd+C i terminalen.
 
 Teckensnitten Annonce och Apple Garamond laddas från mappen `fonts`, så den
 behöver följa med när projektet delas. Apple Garamond finns här i Light och
