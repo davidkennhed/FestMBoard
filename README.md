@@ -1,4 +1,4 @@
-# FestmBoard
+# FestMBoard
 
 En soundboard som körs direkt i webbläsaren (jag använder Chrome).
 
