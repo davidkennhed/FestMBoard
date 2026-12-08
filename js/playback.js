@@ -1,4 +1,4 @@
-window.Bosseboard.createPlayback = function createPlayback({ showError, getSettings }) {
+window.FestmBoard.createPlayback = function createPlayback({ showError, getSettings }) {
     const audioContext = new AudioContext();
     const masterGain = audioContext.createGain();
     masterGain.connect(audioContext.destination);
@@ -28,7 +28,7 @@ window.Bosseboard.createPlayback = function createPlayback({ showError, getSetti
             sound.button.classList.remove("playing");
             getSettings().updatePlayPauseIcon();
             console.error("Could not play sound:", sound.name, error);
-            showError(window.Bosseboard.language.t("Could not play sound: {0}", sound.name));
+            showError(window.FestmBoard.language.t("Could not play sound: {0}", sound.name));
         });
         fadeIn(sound);
         sound.button.classList.add("playing");

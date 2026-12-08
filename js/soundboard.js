@@ -1,4 +1,4 @@
-window.Bosseboard.getContrastColor = function getContrastColor(red, green, blue) {
+window.FestmBoard.getContrastColor = function getContrastColor(red, green, blue) {
     const linear = value => {
         const channel = value / 255;
         return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
@@ -7,9 +7,9 @@ window.Bosseboard.getContrastColor = function getContrastColor(red, green, blue)
     return luminance > 0.179 ? "#000" : "#fff";
 };
 
-window.Bosseboard.createSoundboard = function createSoundboard({ playback, storage, showError, showSuccess, originalColors, getSettings, getHiddenCategories }) {
-    const { prepareAudioFile, getWaveformData: extractWaveformData, getContrastColor } = window.Bosseboard;
-    const { t } = window.Bosseboard.language;
+window.FestmBoard.createSoundboard = function createSoundboard({ playback, storage, showError, showSuccess, originalColors, getSettings, getHiddenCategories }) {
+    const { prepareAudioFile, getWaveformData: extractWaveformData, getContrastColor } = window.FestmBoard;
+    const { t } = window.FestmBoard.language;
     const { audioContext, masterGain, playingSounds, playSound, stopSound } = playback;
     const { saveSound } = storage;
     const getWaveformData = (file, points) => extractWaveformData(file, audioContext, points);
@@ -126,7 +126,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
         } catch (error) {
             if (failOnError) throw error;
             console.error("Could not load sounds:", error);
-            showError(window.Bosseboard.language.t("Could not load sounds: {0}", error));
+            showError(window.FestmBoard.language.t("Could not load sounds: {0}", error));
             return;
         }
         // Show them in saved order. Sounds without an order (older ones) fall to
@@ -147,7 +147,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
             } catch (error) {
                 if (failOnError) throw error;
                 console.error("Could not read saved sound:", soundData.name, error);
-                showError(window.Bosseboard.language.t("File can't be read: {0}", soundData.name));
+                showError(window.FestmBoard.language.t("File can't be read: {0}", soundData.name));
                 failedToLoad = true;
                 continue;
             }
@@ -161,7 +161,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
                 } catch (error) {
                     if (failOnError) throw error;
                     console.error("Could not read saved sound:", soundData.name, error);
-                    showError(window.Bosseboard.language.t("File can't be read: {0}", soundData.name));
+                    showError(window.FestmBoard.language.t("File can't be read: {0}", soundData.name));
                     failedToLoad = true;
                     continue;
                 }
@@ -267,7 +267,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
         const settingsButton = document.createElement("button");
         settingsButton.type = "button";
         settingsButton.className = "sound-editor";
-        window.Bosseboard.language.bind(settingsButton, "aria-label", "Open waveform editor");
+        window.FestmBoard.language.bind(settingsButton, "aria-label", "Open waveform editor");
         const editorIcon = document.createElement("img");
         editorIcon.src = "icons/soundboard/Caret_Down_MD.svg";
         editorIcon.alt = "";
@@ -412,7 +412,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
         for (const file of files) {
             if (!/\.(mp3|wav|flac|aiff|aif)$/i.test(file.name)) {
                 console.warn("Unsupported file type:", file.name);
-                showError(window.Bosseboard.language.t("Unsupported file type. Try with MP3, WAV, FLAC or AIFF: {0}", file.name));
+                showError(window.FestmBoard.language.t("Unsupported file type. Try with MP3, WAV, FLAC or AIFF: {0}", file.name));
                 continue;
             }
             let playbackFile;
@@ -429,7 +429,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
                 addSound(file, playbackFile, waveform);
             } catch (error) {
                 console.error("Could not add sound:", file.name, error);
-                showError(window.Bosseboard.language.t("Could not add sound: {0}", file.name));
+                showError(window.FestmBoard.language.t("Could not add sound: {0}", file.name));
             }
         }
     }

@@ -1,4 +1,4 @@
-window.Bosseboard.language = (() => {
+window.FestmBoard.language = (() => {
     const swedish = {
         "Add sound": "Lägg till ljud",
         "Add divider": "Lägg till avdelare",

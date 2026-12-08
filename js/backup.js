@@ -1,5 +1,5 @@
-window.Bosseboard.setupBackup = function setupBackup({ storage, soundboard, showError, showSuccess }) {
-    const { t } = window.Bosseboard.language;
+window.FestmBoard.setupBackup = function setupBackup({ storage, soundboard, showError, showSuccess }) {
+    const { t } = window.FestmBoard.language;
     const exportButton = document.getElementById("exportButton");
     const importButton = document.getElementById("importButton");
     const importInput = document.getElementById("importInput");

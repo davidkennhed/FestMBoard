@@ -1,6 +1,6 @@
 (() => {
-    const { createStorage, createPlayback, createSettingsPanel, createSoundboard, setupBackup, getContrastColor } = window.Bosseboard;
-    const { t, bind, apply: applyLanguage } = window.Bosseboard.language;
+    const { createStorage, createPlayback, createSettingsPanel, createSoundboard, setupBackup, getContrastColor } = window.FestmBoard;
+    const { t, bind, apply: applyLanguage } = window.FestmBoard.language;
 
     const globalSettingsButton = document.getElementById("globalSettingsButton");
     const globalSettings = document.getElementById("globalSettings");
@@ -106,7 +106,7 @@
         "CutesyPatootesy": ["#37132e", "#ea698b", "#c05299", "#973aa8", "#822faf", "#6411ad", "#47126b"],
         "Mysgrönt för mina fellow uncs": ["#101510", "#333d29", "#656d4a", "#a4ac86", "#c2c5aa", "#936639", "#582f0e"]
     };
-    const settingsKey = "bosseboard-global-settings";
+    const settingsKey = "festm-global-settings";
     let savedSettings = {};
     try {
         const stored = localStorage.getItem(settingsKey);

@@ -49,12 +49,12 @@ test("saving a sound persists its playback speed", () => {
     };
     const request = {};
     const context = {
-        window: { Bosseboard: { language: { t: text => text } } },
+        window: { FestmBoard: { language: { t: text => text } } },
         indexedDB: { open: () => request },
         console
     };
     vm.runInNewContext(fs.readFileSync("js/storage.js", "utf8"), context);
-    const storage = context.window.Bosseboard.createStorage(() => {});
+    const storage = context.window.FestmBoard.createStorage(() => {});
     storage.open(() => {});
     request.onsuccess({ target: { result: db } });
     let savedSuccessfully = false;
@@ -74,7 +74,7 @@ test("backup round trip preserves sounds, dividers, and their positions", async 
     const session = new Map();
     const file = new Blob(["audio"], { type: "audio/wav" });
     const context = {
-        window: { Bosseboard: { language: { t: text => text } } },
+        window: { FestmBoard: { language: { t: text => text } } },
         document, Blob, TextEncoder, TextDecoder, ArrayBuffer, DataView, Uint8Array,
         sessionStorage: {
             getItem: key => session.get(key), setItem: (key, value) => session.set(key, value),
@@ -100,7 +100,7 @@ test("backup round trip preserves sounds, dividers, and their positions", async 
         showError(message) { throw new Error(message); },
         showSuccess(message) { successes.push(message); }
     };
-    const backup = context.window.Bosseboard.setupBackup(options);
+    const backup = context.window.FestmBoard.setupBackup(options);
     await elements.get("exportButton").listeners.click();
     elements.get("importInput").files = [exported];
     await respondToImport(elements, "importConfirm");
@@ -122,14 +122,14 @@ test("divider-only backups can be exported and restored", async () => {
     let exported;
     let imported;
     const context = {
-        window: { Bosseboard: { language: { t: text => text } } },
+        window: { FestmBoard: { language: { t: text => text } } },
         document, Blob, TextEncoder, TextDecoder, ArrayBuffer, DataView, Uint8Array,
         sessionStorage: { getItem() {}, removeItem() {} },
         URL: { createObjectURL(blob) { exported = blob; return "blob:test"; }, revokeObjectURL() {} },
         setTimeout() {}, location: { reload() {} }, console
     };
     vm.runInNewContext(fs.readFileSync("js/backup.js", "utf8"), context);
-    context.window.Bosseboard.setupBackup({
+    context.window.FestmBoard.setupBackup({
         storage: {
             getAllSounds: async () => [{ id: "divider", type: "divider", order: 0 }],
             hasRecords: async () => true,
@@ -151,13 +151,13 @@ test("legacy backups import, while cancellation and corrupt backups leave the bo
     let imported;
     const errors = [];
     const context = {
-        window: { Bosseboard: { language: { t: (text, value) => text.replace("{0}", value) } } },
+        window: { FestmBoard: { language: { t: (text, value) => text.replace("{0}", value) } } },
         document, Blob, TextEncoder, TextDecoder, ArrayBuffer, DataView, Uint8Array,
         sessionStorage: { getItem() {}, removeItem() {} },
         console
     };
     vm.runInNewContext(fs.readFileSync("js/backup.js", "utf8"), context);
-    context.window.Bosseboard.setupBackup({
+    context.window.FestmBoard.setupBackup({
         storage: { hasRecords: async () => true, importRecords(records) { imported = records; } },
         showError(message) { errors.push(message); },
         showSuccess() {}
@@ -204,12 +204,12 @@ test("import into an empty board skips confirmation and requires it to remain em
     let failRead = false;
     const errors = [];
     const context = {
-        window: { Bosseboard: { language: { t: (text, value) => text.replace("{0}", value) } } },
+        window: { FestmBoard: { language: { t: (text, value) => text.replace("{0}", value) } } },
         document, Blob, TextEncoder, TextDecoder, ArrayBuffer, DataView, Uint8Array,
         sessionStorage: { getItem() {} }, console
     };
     vm.runInNewContext(fs.readFileSync("js/backup.js", "utf8"), context);
-    context.window.Bosseboard.setupBackup({
+    context.window.FestmBoard.setupBackup({
         storage: {
             async hasRecords() {
                 if (failRead) throw new Error("Cannot read board");
@@ -267,11 +267,11 @@ test("import snapshots the old board in the same transaction and aborts on failu
     const request = {};
     const errors = [];
     const context = {
-        window: { Bosseboard: { language: { t: (text, value) => text.replace("{0}", value) } } },
+        window: { FestmBoard: { language: { t: (text, value) => text.replace("{0}", value) } } },
         indexedDB: { open: () => request }, console
     };
     vm.runInNewContext(fs.readFileSync("js/storage.js", "utf8"), context);
-    const storage = context.window.Bosseboard.createStorage(message => errors.push(message));
+    const storage = context.window.FestmBoard.createStorage(message => errors.push(message));
     storage.open(() => {});
     request.onsuccess({ target: { result: db } });
     let completed = false;
@@ -318,7 +318,7 @@ test("a failed imported board restores the old board before reloading", async ()
     let pending = true;
     const errors = [];
     const context = {
-        window: { Bosseboard: { language: { t: (text, value) => text.replace("{0}", value) } } },
+        window: { FestmBoard: { language: { t: (text, value) => text.replace("{0}", value) } } },
         document, console,
         sessionStorage: {
             getItem: key => session.get(key), setItem: (key, value) => session.set(key, value),
@@ -343,11 +343,11 @@ test("a failed imported board restores the old board before reloading", async ()
         showError: message => errors.push(message),
         showSuccess() { throw new Error("Import should not succeed"); }
     };
-    await context.window.Bosseboard.setupBackup(options).loadSounds();
+    await context.window.FestmBoard.setupBackup(options).loadSounds();
     assert.deepEqual(current, old);
     assert.equal(reloaded, true);
     assert.equal(pending, false);
-    context.window.Bosseboard.setupBackup(options);
+    context.window.FestmBoard.setupBackup(options);
     assert.match(errors[0], /Unreadable audio/);
 });
 
@@ -356,13 +356,13 @@ test("a failed recovery reports the error and keeps the recovery data", async ()
     let reloaded = false;
     let pending = true;
     const context = {
-        window: { Bosseboard: { language: { t: (text, value) => text.replace("{0}", value) } } },
+        window: { FestmBoard: { language: { t: (text, value) => text.replace("{0}", value) } } },
         document: { getElementById: () => ({ addEventListener() {} }) },
         sessionStorage: { getItem() {} }, console,
         location: { reload() { reloaded = true; } }
     };
     vm.runInNewContext(fs.readFileSync("js/backup.js", "utf8"), context);
-    const backup = context.window.Bosseboard.setupBackup({
+    const backup = context.window.FestmBoard.setupBackup({
         storage: {
             hasPendingImport: async () => pending,
             async finishImport() { throw new Error("Database unavailable"); }

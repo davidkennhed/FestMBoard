@@ -23,7 +23,7 @@ function setup() {
     };
     const settings = { sound: null, updatePlayPauseIcon() {}, updatePlayheadPosition() {}, refreshPlayhead() {} };
     const context = {
-        window: { Bosseboard: {} }, AudioContext,
+        window: { FestmBoard: {} }, AudioContext,
         document: { getElementById: id => elements[id] },
         setTimeout: (callback, delay) => {
             const id = ++nextTimer;
@@ -33,7 +33,7 @@ function setup() {
         clearTimeout: id => timers.delete(id)
     };
     vm.runInNewContext(fs.readFileSync("js/playback.js", "utf8"), context);
-    const playback = context.window.Bosseboard.createPlayback({ showError() {}, getSettings: () => settings });
+    const playback = context.window.FestmBoard.createPlayback({ showError() {}, getSettings: () => settings });
     const ramps = [];
     const sound = {
         volume: 1, startTime: 2,

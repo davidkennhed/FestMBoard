@@ -29,9 +29,9 @@ function createLanguage() {
             return [this.querySelector(selector)];
         },
     };
-    const context = { window: { Bosseboard: {} }, document };
+    const context = { window: { FestmBoard: {} }, document };
     vm.runInNewContext(fs.readFileSync("js/language.js", "utf8"), context);
-    return { language: context.window.Bosseboard.language, document, bound, element };
+    return { language: context.window.FestmBoard.language, document, bound, element };
 }
 
 test("language switching updates static text, accessible labels and dynamic text", () => {

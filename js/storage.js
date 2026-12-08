@@ -1,5 +1,5 @@
-window.Bosseboard.createStorage = function createStorage(showError) {
-    const { t } = window.Bosseboard.language;
+window.FestmBoard.createStorage = function createStorage(showError) {
+    const { t } = window.FestmBoard.language;
     let db;
 
     function open(onReady) {

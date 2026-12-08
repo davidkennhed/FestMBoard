@@ -44,14 +44,14 @@ function setup() {
     const cardName = {};
     const context = {
         document,
-        window: { Bosseboard: { language: { t: text => text, bind() {} } }, addEventListener() {} },
+        window: { FestmBoard: { language: { t: text => text, bind() {} } }, addEventListener() {} },
         ResizeObserver: class { observe() {} },
         getSelection: () => ({ selectAllChildren() { selections++; } }),
         getComputedStyle: () => ({ color: "white" }),
         URL: { revokeObjectURL(url) { revoked.push(url); } }
     };
     vm.runInNewContext(fs.readFileSync("js/settings-panel.js", "utf8"), context);
-    const panel = context.window.Bosseboard.createSettingsPanel({
+    const panel = context.window.FestmBoard.createSettingsPanel({
         playback: { playingSounds: new Set(), forgetSound(sound) { forgotten.push(sound); } },
         storage: { saveSound() { saves++; }, deleteRecord(id) { deleted.push(id); } },
         getSoundboard: () => ({ updateSoundVisibility() {} })

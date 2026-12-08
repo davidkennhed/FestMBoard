@@ -1,4 +1,4 @@
-window.Bosseboard = (() => {
+window.FestmBoard = (() => {
     async function prepareAudioFile(file) {
         const header = new DataView(await file.slice(0, 12).arrayBuffer());
         if (header.byteLength < 12 || header.getUint32(0) !== 0x464f524d ||

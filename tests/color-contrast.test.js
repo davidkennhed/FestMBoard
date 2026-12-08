@@ -3,9 +3,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-const context = { window: { Bosseboard: {} } };
+const context = { window: { FestmBoard: {} } };
 vm.runInNewContext(fs.readFileSync("js/soundboard.js", "utf8"), context);
-const { getContrastColor } = context.window.Bosseboard;
+const { getContrastColor } = context.window.FestmBoard;
 
 test("contrast switches at the sound pad luminance threshold", () => {
     assert.equal(getContrastColor(51, 61, 41), "#fff");

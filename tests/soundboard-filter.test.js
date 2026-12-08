@@ -22,12 +22,12 @@ test("category filtering keeps dividers visible while filtering sounds", () => {
     };
     const context = {
         document,
-        window: { Bosseboard: { language: { t: text => text } }, addEventListener() {} }
+        window: { FestmBoard: { language: { t: text => text } }, addEventListener() {} }
     };
     vm.runInNewContext(fs.readFileSync("js/soundboard.js", "utf8"), context);
 
     const hiddenCategories = new Set();
-    const soundboard = context.window.Bosseboard.createSoundboard({
+    const soundboard = context.window.FestmBoard.createSoundboard({
         playback: {},
         storage: {},
         originalColors: [],
@@ -76,14 +76,14 @@ test("import loading rejects unreadable audio even when a waveform was saved", a
     };
     const context = {
         document, console,
-        window: { Bosseboard: {
+        window: { FestmBoard: {
             language: { t: text => text },
             prepareAudioFile: async file => file,
             getWaveformData: async () => { throw new Error("Cannot decode"); }
         }, addEventListener() {} }
     };
     vm.runInNewContext(fs.readFileSync("js/soundboard.js", "utf8"), context);
-    const soundboard = context.window.Bosseboard.createSoundboard({
+    const soundboard = context.window.FestmBoard.createSoundboard({
         playback: {},
         storage: { getAllSounds: async () => [{ id: "bad", name: "Bad", file: {}, waveform: [] }] },
         originalColors: [],
@@ -113,7 +113,7 @@ test("loading a broken sound does not renumber the remaining board", async () =>
     elements.set("soundSearch", { ...element(), value: "" });
     const context = {
         document, console,
-        window: { Bosseboard: {
+        window: { FestmBoard: {
             language: { t: text => text },
             prepareAudioFile: async () => { throw new Error("Cannot read"); }
         }, addEventListener() {} }
@@ -121,7 +121,7 @@ test("loading a broken sound does not renumber the remaining board", async () =>
     vm.runInNewContext(fs.readFileSync("js/soundboard.js", "utf8"), context);
     let saved = false;
     const errors = [];
-    const soundboard = context.window.Bosseboard.createSoundboard({
+    const soundboard = context.window.FestmBoard.createSoundboard({
         playback: {},
         storage: {
             getAllSounds: async () => [

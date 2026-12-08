@@ -1,6 +1,6 @@
-window.Bosseboard.createSettingsPanel = function createSettingsPanel({ playback, storage, showError, getSoundboard }) {
-    const { t, bind } = window.Bosseboard.language;
-    const { getWaveformData: extractWaveformData } = window.Bosseboard;
+window.FestmBoard.createSettingsPanel = function createSettingsPanel({ playback, storage, showError, getSoundboard }) {
+    const { t, bind } = window.FestmBoard.language;
+    const { getWaveformData: extractWaveformData } = window.FestmBoard;
     const { playingSounds, playSound, stopSound, togglePlayPause } = playback;
     const { saveSound } = storage;
     const getWaveformData = (file, points) => extractWaveformData(file, playback.audioContext, points);
