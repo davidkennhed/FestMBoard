@@ -3,6 +3,8 @@ window.Bosseboard.language = (() => {
         "Add sound": "Lägg till ljud",
         "Add divider": "Lägg till avdelare",
         "Import soundboard": "Importera soundboard",
+        "Import soundboard?": "Importera soundboard?",
+        "Import": "Importera",
         "Export soundboard": "Exportera soundboard",
         "Search sounds": "Sök ljud",
         "Search": "Sök",
@@ -65,6 +67,7 @@ window.Bosseboard.language = (() => {
         "Could not save global settings.": "Kunde inte spara globala inställningar.",
         "Could not load custom palette.": "Kunde inte läsa in den anpassade paletten.",
         "Database error: {0}": "Databasfel: {0}",
+        "Close other soundboard tabs to finish loading.": "Stäng andra soundboardflikar för att slutföra inläsningen.",
         "Could not save sound: {0}": "Kunde inte spara ljudet: {0}",
         "Import failed: {0}": "Importen misslyckades: {0}",
         "Export failed: {0}": "Exporten misslyckades: {0}",
@@ -75,6 +78,9 @@ window.Bosseboard.language = (() => {
         "Audio file could not be added (it may be corrupted or unsupported): {0}": "Ljudfilen kunde inte läggas till (den kan vara skadad eller inte stödjas): {0}",
         "Could not import soundboard: {0}": "Kunde inte importera soundboard: {0}",
         "Invalid or incomplete soundboard backup.": "Ogiltig eller ofullständig säkerhetskopia av soundboard.",
+        "An import is already awaiting recovery.": "En import väntar redan på återställning.",
+        "The soundboard changed while importing. Please try again.": "Soundboarden ändrades under importen. Försök igen.",
+        "Could not restore previous soundboard: {0}": "Kunde inte återställa den tidigare soundboarden: {0}",
         "Importing will replace all sounds and dividers on this board. Continue?": "Importen ersätter alla ljud och avdelare på den här soundboarden. Vill du fortsätta?",
         "Could not export soundboard: {0}": "Kunde inte exportera soundboard: {0}",
         "Sound added successfully.": "Ljudet har lagts till.",
@@ -111,6 +117,10 @@ window.Bosseboard.language = (() => {
         "#deleteDialogTitle": "Delete sound?",
         "#deleteConfirm": "Delete",
         "#deleteCancel": "Cancel",
+        "#importDialogTitle": "Import soundboard?",
+        "#importDialogMessage": "Importing will replace all sounds and dividers on this board. Continue?",
+        "#importConfirm": "Import",
+        "#importCancel": "Cancel",
         "#dragOverlay .drag-overlay-frame": "Drag and drop"
     };
     const staticAttributes = {

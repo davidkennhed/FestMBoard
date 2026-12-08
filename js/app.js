@@ -506,7 +506,7 @@
 
         // Don't hijack space while typing a name or in a text field
         const t = event.target;
-        if (document.getElementById("deleteDialog").open || globalSettings.contains(t) || colourDialog.contains(t) || t === globalSettingsButton || t.id === "searchButton" || t.classList.contains("sound-editor")) return;
+        if (document.getElementById("deleteDialog").open || document.getElementById("importDialog").open || globalSettings.contains(t) || colourDialog.contains(t) || t === globalSettingsButton || t.id === "searchButton" || t.classList.contains("sound-editor")) return;
         if (t.isContentEditable || t.tagName === "TEXTAREA" ||
             (t.tagName === "INPUT" && t.type !== "range")) return;
 
@@ -521,7 +521,7 @@
     const playback = createPlayback({ showError, getSettings: () => settings });
     settings = createSettingsPanel({ playback, storage, showError, getSoundboard: () => soundboard });
     soundboard = createSoundboard({ playback, storage, showError, showSuccess, originalColors, getSettings: () => settings, getHiddenCategories: () => hiddenCategories });
-    setupBackup({ storage, showError, showSuccess });
+    const backup = setupBackup({ storage, soundboard, showError, showSuccess });
     languageControl.addEventListener("change", (event) => {
         savedSettings.language = event.target.value;
         applyLanguage(savedSettings.language);
@@ -532,5 +532,5 @@
         }
         saveGlobalSettings();
     });
-    storage.open(soundboard.loadSounds);
+    storage.open(backup.loadSounds);
 })();

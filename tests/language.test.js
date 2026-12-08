@@ -49,6 +49,11 @@ test("language switching updates static text, accessible labels and dynamic text
     assert.equal(document.querySelector("#deleteDialogTitle").textContent, "Ta bort ljud?");
     assert.equal(document.querySelector("#deleteConfirm").textContent, "Ta bort");
     assert.equal(document.querySelector("#deleteCancel").textContent, "Avbryt");
+    assert.equal(document.querySelector("#importDialogTitle").textContent, "Importera soundboard?");
+    assert.equal(document.querySelector("#importDialogMessage").textContent,
+        "Importen ersätter alla ljud och avdelare på den här soundboarden. Vill du fortsätta?");
+    assert.equal(document.querySelector("#importConfirm").textContent, "Importera");
+    assert.equal(document.querySelector("#importCancel").textContent, "Avbryt");
     assert.equal(category.getAttribute("aria-label"), "Byt namn på kategorin Music");
     assert.equal(category.getAttribute("placeholder"), "Kategori");
     assert.equal(language.t("Selected length: {0} s", "1.234"), "Vald längd: 1.234 s");
@@ -62,6 +67,8 @@ test("language switching updates static text, accessible labels and dynamic text
         "Importen ersätter alla ljud och avdelare på den här soundboarden. Vill du fortsätta?");
     assert.equal(language.t("Invalid or incomplete soundboard backup."),
         "Ogiltig eller ofullständig säkerhetskopia av soundboard.");
+    assert.equal(language.t("The soundboard changed while importing. Please try again."),
+        "Soundboarden ändrades under importen. Försök igen.");
     assert.equal(language.t("Could not export soundboard: {0}", "fel"), "Kunde inte exportera soundboard: fel");
 
     language.apply("en");

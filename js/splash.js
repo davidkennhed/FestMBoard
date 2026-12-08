@@ -16,19 +16,38 @@
 
     let introDone;
     const introFinished = new Promise((resolve) => { introDone = resolve; });
+    const seenPads = new WeakSet();
+    let revealed = false;
 
     // Pads load asynchronously; treat them as ready once additions stop arriving.
     const padsReady = new Promise((resolve) => {
         const board = document.getElementById("soundboard");
         let settle;
-        const finish = () => { observer.disconnect(); clearTimeout(settle); resolve(); };
-        const observer = new MutationObserver(() => {
+        let settled = false;
+        const finish = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(settle);
+            resolve();
+        };
+        const observer = new MutationObserver((mutations) => {
+            if (revealed) {
+                for (const mutation of mutations) {
+                    for (const node of mutation.addedNodes) {
+                        if (node.nodeType !== 1 || seenPads.has(node)) continue;
+                        seenPads.add(node);
+                        if (!node.hidden) animate([node], 0, PAD_STEP_MS);
+                    }
+                }
+            }
+            if (settled) return;
             clearTimeout(settle);
             settle = setTimeout(finish, PADS_SETTLE_MS);
         });
         observer.observe(board, { childList: true });
         settle = setTimeout(finish, PADS_MAX_WAIT_MS);
         window.addEventListener("load", () => {
+            if (settled) return;
             clearTimeout(settle);
             settle = setTimeout(finish, PADS_SETTLE_MS);
         }, { once: true });
@@ -53,11 +72,13 @@
         ];
         // Grid children are in DOM order, which is left to right, row after row.
         const pads = [...document.querySelectorAll("#soundboard > :not([hidden])")];
+        for (const pad of document.getElementById("soundboard").children) seenPads.add(pad);
         const padStep = pads.length ? Math.min(PAD_STEP_MS, PAD_TOTAL_MAX_MS / pads.length) : 0;
 
         const buttonsEnd = animate(buttons, 0, BUTTON_STEP_MS);
         animate(pads, buttonsEnd, padStep);
         document.body.classList.remove("intro-pending");
+        revealed = true;
     }
 
     Promise.all([introFinished, padsReady]).then(reveal);

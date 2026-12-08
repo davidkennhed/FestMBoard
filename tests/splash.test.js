@@ -56,3 +56,55 @@ test("a previously seen splash is removed without running the wipe", () => {
     assert.equal(splash.removed, 1);
     assert.equal(splash.listeners.has("animationend"), false);
 });
+
+test("pads added after the initial reveal animate once, including late loads", async () => {
+    const makePad = (hidden = false) => {
+        const classes = new Set();
+        const listeners = new Map();
+        return {
+            nodeType: 1, hidden, style: {}, classes, listeners,
+            classList: { add: name => classes.add(name), remove: name => classes.delete(name) },
+            addEventListener: (name, callback) => listeners.set(name, callback)
+        };
+    };
+    const initial = makePad();
+    const board = { children: [initial] };
+    const timers = [];
+    let observeChanges;
+    let onLoad;
+    const document = {
+        getElementById: id => id === "splash"
+            ? { remove() {} } : board,
+        body: { classList: { add() {}, remove() {} } },
+        querySelectorAll: selector => selector.startsWith("#soundboard") ? board.children.filter(pad => !pad.hidden) : []
+    };
+    const context = {
+        document,
+        window: { addEventListener: (name, callback) => { if (name === "load") onLoad = callback; } },
+        sessionStorage: { getItem: () => "1", setItem() {} },
+        MutationObserver: class {
+            constructor(callback) { observeChanges = callback; }
+            observe() {}
+        },
+        setTimeout: (callback, delay) => { timers.push({ callback, delay }); },
+        clearTimeout() {}
+    };
+    vm.runInNewContext(fs.readFileSync("js/splash.js", "utf8"), context);
+    onLoad();
+    timers.find(timer => timer.delay === 150).callback();
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.equal(initial.classes.has("intro-reveal"), true);
+    initial.listeners.get("animationend")();
+
+    const late = makePad();
+    const hidden = makePad(true);
+    board.children.push(late, hidden);
+    observeChanges([{ addedNodes: [late, hidden] }]);
+    assert.equal(late.classes.has("intro-reveal"), true);
+    assert.equal(hidden.classes.has("intro-reveal"), false);
+    late.listeners.get("animationend")();
+    observeChanges([{ addedNodes: [initial, late] }]);
+    assert.equal(initial.classes.has("intro-reveal"), false);
+    assert.equal(late.classes.has("intro-reveal"), false);
+});

@@ -119,11 +119,12 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
         });
     }
 
-    async function loadSounds() {
+    async function loadSounds({ failOnError = false } = {}) {
         let records;
         try {
             records = await storage.getAllSounds();
         } catch (error) {
+            if (failOnError) throw error;
             console.error("Could not load sounds:", error);
             showError(window.Bosseboard.language.t("Could not load sounds: {0}", error));
             return;
@@ -131,6 +132,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
         // Show them in saved order. Sounds without an order (older ones) fall to
         // the end and keep their getAll() order among themselves.
         records.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
+        let failedToLoad = false;
 
         for (const soundData of records) {
 
@@ -143,21 +145,27 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
             try {
                 playbackFile = await prepareAudioFile(soundData.file);
             } catch (error) {
+                if (failOnError) throw error;
                 console.error("Could not read saved sound:", soundData.name, error);
                 showError(window.Bosseboard.language.t("File can't be read: {0}", soundData.name));
+                failedToLoad = true;
                 continue;
             }
 
             // Generate waveform if this is an older sound
-            if (!soundData.waveform) {
+            if (!soundData.waveform || failOnError) {
+                const missingWaveform = !soundData.waveform;
                 try {
-                    soundData.waveform = await getWaveformData(playbackFile);
+                    const waveform = await getWaveformData(playbackFile);
+                    if (missingWaveform) soundData.waveform = waveform;
                 } catch (error) {
+                    if (failOnError) throw error;
                     console.error("Could not read saved sound:", soundData.name, error);
                     showError(window.Bosseboard.language.t("File can't be read: {0}", soundData.name));
+                    failedToLoad = true;
                     continue;
                 }
-                saveSound(soundData);
+                if (missingWaveform) saveSound(soundData);
             }
 
             const audio = new Audio(URL.createObjectURL(playbackFile));
@@ -193,7 +201,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
             if (sound.color !== soundData.color) saveSound(sound);
         }
 
-        saveOrder(); // give any orderless (older) sounds a stable order; no-op otherwise
+        if (!failedToLoad) saveOrder(); // do not reorder around sounds that failed to load
     }
 
     // Make any grid child draggable + reorderable (works for sound cards and dividers).

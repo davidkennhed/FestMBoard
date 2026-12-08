@@ -30,7 +30,7 @@ din befintliga soundboard och importera den på localhost om du vill ta med den.
 
 ### Spara och säkerhetskopiera
 
-Din soundboard sparas i webbläsaren. Med "Export soundboard" kan du säkerhetskopiera ljud, dividers och deras ordning till en fil och senare återställa den med "Import soundboard". Importen ersätter alla ljud och dividers på den befintliga soundboarden efter bekräftelse. Äldre säkerhetskopior kan också importeras, men innehåller inte dividers.
+Din soundboard sparas i webbläsaren. Med "Export soundboard" kan du säkerhetskopiera ljud, dividers och deras ordning till en fil och senare återställa den med "Import soundboard". Om soundboarden inte är tom ersätter importen alla ljud och dividers efter bekräftelse. Om den importerade soundboarden inte kan läsas in återställs den tidigare soundboarden. Äldre säkerhetskopior kan också importeras, men innehåller inte dividers.
 
 ### Kodstruktur
 

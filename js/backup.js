@@ -1,20 +1,86 @@
-window.Bosseboard.setupBackup = function setupBackup({ storage, showError, showSuccess }) {
+window.Bosseboard.setupBackup = function setupBackup({ storage, soundboard, showError, showSuccess }) {
     const { t } = window.Bosseboard.language;
     const exportButton = document.getElementById("exportButton");
     const importButton = document.getElementById("importButton");
     const importInput = document.getElementById("importInput");
-    const importedKey = "bosseboard-import-complete";
+    const importDialog = document.getElementById("importDialog");
+    const importErrorKey = "bosseboard-import-error";
 
-    let imported = false;
+    document.getElementById("importConfirm").addEventListener("click", () => importDialog.close("confirm"));
+    document.getElementById("importCancel").addEventListener("click", () => importDialog.close());
+    importDialog.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        event.stopPropagation();
+        importDialog.close();
+    });
+
+    function confirmImport() {
+        return new Promise((resolve) => {
+            importDialog.returnValue = "";
+            importDialog.addEventListener("close", () => resolve(importDialog.returnValue === "confirm"), { once: true });
+            importDialog.showModal();
+        });
+    }
+
+    let importError;
     try {
-        imported = sessionStorage.getItem(importedKey) === "1";
-        if (imported) {
-            sessionStorage.removeItem(importedKey);
+        importError = sessionStorage.getItem(importErrorKey);
+        if (importError) {
+            sessionStorage.removeItem(importErrorKey);
         }
     } catch (error) {
         console.warn("Could not restore import notification:", error);
     }
-    if (imported) showSuccess(t("Soundboard imported successfully."));
+    if (importError) showError(t("Could not import soundboard: {0}", importError));
+
+    async function loadSounds() {
+        let pending;
+        try {
+            pending = await storage.hasPendingImport();
+        } catch (error) {
+            console.error("Could not check import recovery:", error);
+            showError(t("Could not load sounds: {0}", error.message));
+            return;
+        }
+        if (!pending) {
+            try {
+                await soundboard.loadSounds();
+            } catch (error) {
+                console.error("Could not load sounds:", error);
+                showError(t("Could not load sounds: {0}", error.message));
+            }
+            return;
+        }
+        try {
+            await soundboard.loadSounds({ failOnError: true });
+        } catch (error) {
+            console.error("Imported soundboard could not be loaded:", error);
+            try {
+                await storage.finishImport(true);
+            } catch (restoreError) {
+                console.error("Could not restore previous soundboard:", restoreError);
+                showError(t("Could not restore previous soundboard: {0}", restoreError.message));
+                return;
+            }
+            const message = error.message || String(error);
+            try {
+                sessionStorage.setItem(importErrorKey, message);
+            } catch (storageError) {
+                console.warn("Could not preserve import error notification:", storageError);
+                window.alert(t("Could not import soundboard: {0}", message));
+            }
+            location.reload();
+            return;
+        }
+        try {
+            await storage.finishImport(false);
+            showSuccess(t("Soundboard imported successfully."));
+        } catch (error) {
+            console.error("Could not finish import:", error);
+            showError(t("Could not import soundboard: {0}", error.message));
+        }
+    }
 
     // --- Export: pack sounds into one compact binary file (fast, no base64) ---
     // Layout: [4-byte little-endian manifest length][manifest JSON][raw audio bytes…]
@@ -106,19 +172,14 @@ window.Bosseboard.setupBackup = function setupBackup({ storage, showError, showS
             });
             if (offset !== buf.byteLength) throw invalidBackup();
 
-            if (!window.confirm(t("Importing will replace all sounds and dividers on this board. Continue?"))) return;
+            const hasRecords = await storage.hasRecords();
+            if (hasRecords && !await confirmImport()) return;
 
-            storage.importRecords(records, () => {
-                try {
-                    sessionStorage.setItem(importedKey, "1");
-                } catch (error) {
-                    console.warn("Could not preserve import notification:", error);
-                }
-                location.reload();
-            });
+            storage.importRecords(records, () => location.reload(), { requireEmpty: !hasRecords });
         } catch (error) {
             console.error("Import failed:", error);
             showError(t("Could not import soundboard: {0}", error.message));
         }
     });
+    return { loadSounds };
 }
