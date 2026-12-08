@@ -960,7 +960,7 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 }
 
 #soundboard.compact {
-    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(87.5px, 1fr));
     gap: 0;
 }
 
@@ -1211,12 +1211,11 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 
 #playbackSpeedValue {
     flex: none;
-    width: 4em;
+    width: 3.25em;
     color: var(--wave-color);
     font-family: var(--font-heading);
     font-size: 16px;
     font-variant-numeric: tabular-nums;
-    text-align: right;
     white-space: nowrap;
 }
 
