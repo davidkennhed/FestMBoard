@@ -45,15 +45,33 @@ test("language switching updates static text, accessible labels and dynamic text
     assert.equal(document.documentElement.lang, "sv");
     assert.equal(document.querySelector("#addSoundButton span:last-child").textContent, "Lägg till ljud");
     assert.equal(document.querySelector("#soundSearch").getAttribute("aria-label"), "Sök ljud");
+    assert.equal(document.querySelector("#playbackSpeed").getAttribute("aria-label"), "Uppspelningshastighet");
+    assert.equal(document.querySelector("#deleteDialogTitle").textContent, "Ta bort ljud?");
+    assert.equal(document.querySelector("#deleteConfirm").textContent, "Ta bort");
+    assert.equal(document.querySelector("#deleteCancel").textContent, "Avbryt");
     assert.equal(category.getAttribute("aria-label"), "Byt namn på kategorin Music");
     assert.equal(category.getAttribute("placeholder"), "Kategori");
     assert.equal(language.t("Selected length: {0} s", "1.234"), "Vald längd: 1.234 s");
+    assert.equal(language.t("Sound added successfully."), "Ljudet har lagts till.");
+    assert.equal(language.t("Soundboard imported successfully."), "Soundboard har importerats.");
+    assert.equal(language.t("Soundboard exported successfully."), "Soundboard har exporterats.");
+    assert.equal(language.t("Audio file could not be added (it may be corrupted or unsupported): {0}", "ljud.wav"),
+        "Ljudfilen kunde inte läggas till (den kan vara skadad eller inte stödjas): ljud.wav");
+    assert.equal(language.t("Could not import soundboard: {0}", "fel"), "Kunde inte importera soundboard: fel");
+    assert.equal(language.t("Importing will replace all sounds and dividers on this board. Continue?"),
+        "Importen ersätter alla ljud och avdelare på den här soundboarden. Vill du fortsätta?");
+    assert.equal(language.t("Invalid or incomplete soundboard backup."),
+        "Ogiltig eller ofullständig säkerhetskopia av soundboard.");
+    assert.equal(language.t("Could not export soundboard: {0}", "fel"), "Kunde inte exportera soundboard: fel");
 
     language.apply("en");
     assert.equal(document.documentElement.lang, "en");
     assert.equal(category.getAttribute("aria-label"), "Rename category Music");
     assert.equal(category.getAttribute("placeholder"), "Category");
     assert.equal(document.querySelector("#soundSearch").getAttribute("aria-label"), "Search sounds");
+    assert.equal(document.querySelector("#deleteDialogTitle").textContent, "Delete sound?");
+    assert.equal(language.t("Soundboard exported successfully."), "Soundboard exported successfully.");
+    assert.equal(language.t("Could not export soundboard: {0}", "error"), "Could not export soundboard: error");
 });
 
 test("dynamic bindings use the currently selected language", () => {

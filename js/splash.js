@@ -66,8 +66,10 @@
         if (splash.classList.contains("splash-hidden")) return;
         splash.classList.add("splash-hidden");
         document.body.classList.remove("splash-active");
-        splash.addEventListener("transitionend", () => splash.remove(), { once: true });
-        setTimeout(() => splash.remove(), 1000);
+        splash.addEventListener("animationend", (event) => {
+            if (event.animationName === "splashWipeAway") splash.remove();
+        });
+        setTimeout(() => splash.remove(), 1400);
         introDone();
     }
 

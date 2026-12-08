@@ -30,7 +30,7 @@ din befintliga soundboard och importera den på localhost om du vill ta med den.
 
 ### Spara och säkerhetskopiera
 
-Din soundboard sparas i webbläsaren, men gör man en soundboard man verkligen inte vill ska försvinna eller vill kunna använda den på andra datorer så kan man spara den i en fil med "Export soundboard". Då kan den importeras med "Import soundboard" senare. Tror att dividers kanske inte följer med i filen, men det är väl inte så jobbigt att lägga till igen :).
+Din soundboard sparas i webbläsaren. Med "Export soundboard" kan du säkerhetskopiera ljud, dividers och deras ordning till en fil och senare återställa den med "Import soundboard". Importen ersätter alla ljud och dividers på den befintliga soundboarden efter bekräftelse. Äldre säkerhetskopior kan också importeras, men innehåller inte dividers.
 
 ### Kodstruktur
 
@@ -69,10 +69,12 @@ Klicka på pilen (⬇️) längst ner på en ruta. Då öppnas inställningspane
 
 - Klippa: dra i de vita strecken för att bestämma start och slut.
 - Zooma vågformen: använd + och −, rulla uppåt/nedåt eller nyp med pekplattan över vågformen. Rulla åt sidan för att flytta vyn, eller dra i översikten och dess kanter.
+- Uppspelningshastighet: använd reglaget för att välja 0.5x, 1x eller 1.5x för ljudet. Hastigheten sparas med ljudet och följer med vid export och import.
 - Volym: det finns ett reglage längst till höger för att justera volymen.
 - Färg: klicka på en färgruta för att ge boxen en färg, kan vara trevligt för att organisera ljud. Den valda färgrutan har en vit ram. Nya rutor får den första färgen som standard. Rutorna följer färgrutornas färger när paletten ändras, och textfärgen anpassas efter bakgrunden.
 - Byta namn på ljud: klicka på titeln (i inställningspanelen), skriv, och tryck enter (eller klicka utanför).
 - Knappar: ↺ spelar från början, ▶/⏯ spelar och pausar, ■ stoppar det valda ljudet, 🗑 tar bort ljudet, × stänger panelen.
+- När ett ljud tas bort visas en bekräftelse med filnamnet. För äldre importerade backuper där filnamnet saknas visas ljudets sparade namn.
 
 ### Organisera
 

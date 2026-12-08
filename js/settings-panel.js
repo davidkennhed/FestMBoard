@@ -41,12 +41,13 @@ window.Bosseboard.createSettingsPanel = function createSettingsPanel({ playback,
     let waveformStart = 0;     // visible start as a fraction of the full duration
     const zoomIn = document.getElementById("zoomIn");
     const zoomOut = document.getElementById("zoomOut");
+    const playbackSpeed = document.getElementById("playbackSpeed");
+    const playbackSpeedValue = document.getElementById("playbackSpeedValue");
     const waveformOverview = document.getElementById("waveformOverview");
     const overviewCanvas = document.getElementById("overviewCanvas");
     const overviewSelection = document.getElementById("overviewSelection");
     const overviewStart = document.getElementById("overviewStart");
     const overviewEnd = document.getElementById("overviewEnd");
-
     function updateSelectedSwatch() {
         for (const swatch of swatches.querySelectorAll(".swatch")) {
             swatch.classList.toggle("selected", swatch.id === settingsSound.color);
@@ -210,6 +211,8 @@ window.Bosseboard.createSettingsPanel = function createSettingsPanel({ playback,
         settingsPanel.hidden = false; // must be visible before measuring the canvas
         fitSettingsTitle();
         volumeSlider.value = sound.volume;
+        playbackSpeed.value = sound.playbackRate ?? 1;
+        updatePlaybackSpeedValue();
         drawOverview(sound);
         updateZoomControls(sound);
         layoutHandles(sound);
@@ -517,6 +520,23 @@ window.Bosseboard.createSettingsPanel = function createSettingsPanel({ playback,
         if (settingsSound) saveSound(settingsSound);   // persist once, on release
     });
 
+    function updatePlaybackSpeedValue() {
+        const value = Number(playbackSpeed.value).toFixed(1) + "x";
+        playbackSpeedValue.textContent = value;
+        playbackSpeed.setAttribute("aria-valuetext", value);
+    }
+
+    playbackSpeed.addEventListener("input", () => {
+        if (!settingsSound) return;
+        settingsSound.playbackRate = Number(playbackSpeed.value);
+        settingsSound.audio.playbackRate = settingsSound.playbackRate;
+        updatePlaybackSpeedValue();
+    });
+
+    playbackSpeed.addEventListener("change", () => {
+        if (settingsSound) saveSound(settingsSound);
+    });
+
     // Click the title to rename the sound; Enter or clicking away commits.
     settingsTitle.addEventListener("click", () => {
         if (!settingsSound || settingsTitle.contentEditable === "true") return;
@@ -649,11 +669,33 @@ window.Bosseboard.createSettingsPanel = function createSettingsPanel({ playback,
     });
 
     const trashButton = document.getElementById("trashButton");
+    const deleteDialog = document.getElementById("deleteDialog");
+    const deleteDialogFilename = document.getElementById("deleteDialogFilename");
+    let soundToDelete = null;
 
     trashButton.addEventListener("click", () => {
         if (!settingsSound) return;
-        const sound = settingsSound;
-        if (!confirm(t("Delete \"{0}\"?", sound.name))) return;
+        soundToDelete = settingsSound;
+        deleteDialogFilename.textContent = soundToDelete.file.name || soundToDelete.name;
+        deleteDialog.style.setProperty("--delete-color", soundToDelete.button.style.getPropertyValue("--marker-color"));
+        deleteDialog.style.setProperty("--delete-ink", getComputedStyle(soundToDelete.button.querySelector(".sound-play")).color);
+        deleteDialog.showModal();
+    });
+
+    document.getElementById("deleteCancel").addEventListener("click", () => deleteDialog.close());
+    deleteDialog.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        event.stopPropagation();
+        deleteDialog.close();
+    });
+    deleteDialog.addEventListener("close", () => {
+        if (!deleteDialog.open) soundToDelete = null;
+    });
+    document.getElementById("deleteConfirm").addEventListener("click", () => {
+        if (!soundToDelete) return;
+        const sound = soundToDelete;
+        deleteDialog.close();
 
         // 1. If this sound is playing, stop it right away
         playback.forgetSound(sound);
@@ -666,7 +708,7 @@ window.Bosseboard.createSettingsPanel = function createSettingsPanel({ playback,
         URL.revokeObjectURL(sound.audio.src);
 
         // 4. The panel was showing this sound → close it and forget it
-        close();
+        if (settingsSound === sound) close();
     });
 
     return {

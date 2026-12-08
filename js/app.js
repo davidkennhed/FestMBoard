@@ -60,15 +60,15 @@
         document.getElementById("soundboard").classList.toggle("compact", compactMode.checked);
     });
 
-    function showError(message) {
+    function showNotification(message, type) {
         const notification = document.createElement("div");
-        notification.className = "error-notification";
-        notification.setAttribute("role", "alert");
+        notification.className = `notification ${type}-notification`;
+        notification.setAttribute("role", type === "error" ? "alert" : "status");
         const text = document.createElement("span");
         text.textContent = message;
         const close = document.createElement("button");
         close.type = "button";
-        bind(close, "aria-label", "Dismiss error");
+        bind(close, "aria-label", type === "error" ? "Dismiss error" : "Dismiss confirmation");
         const closeIcon = document.createElement("img");
         closeIcon.src = "icons/soundwave/Exit.svg";
         closeIcon.alt = "";
@@ -76,11 +76,19 @@
         close.appendChild(closeIcon);
         notification.append(text, close);
         document.getElementById("errorNotifications").appendChild(notification);
-        const timer = setTimeout(() => notification.remove(), 3000);
+        const timer = setTimeout(() => notification.remove(), 5000);
         close.addEventListener("click", () => {
             clearTimeout(timer);
             notification.remove();
         });
+    }
+
+    function showError(message) {
+        showNotification(message, "error");
+    }
+
+    function showSuccess(message) {
+        showNotification(message, "success");
     }
 
     const editorSwatches = [...document.querySelectorAll("#swatches .swatch")];
@@ -498,7 +506,7 @@
 
         // Don't hijack space while typing a name or in a text field
         const t = event.target;
-        if (globalSettings.contains(t) || colourDialog.contains(t) || t === globalSettingsButton || t.id === "searchButton" || t.classList.contains("sound-editor")) return;
+        if (document.getElementById("deleteDialog").open || globalSettings.contains(t) || colourDialog.contains(t) || t === globalSettingsButton || t.id === "searchButton" || t.classList.contains("sound-editor")) return;
         if (t.isContentEditable || t.tagName === "TEXTAREA" ||
             (t.tagName === "INPUT" && t.type !== "range")) return;
 
@@ -512,8 +520,8 @@
     updatePalette();
     const playback = createPlayback({ showError, getSettings: () => settings });
     settings = createSettingsPanel({ playback, storage, showError, getSoundboard: () => soundboard });
-    soundboard = createSoundboard({ playback, storage, showError, originalColors, getSettings: () => settings, getHiddenCategories: () => hiddenCategories });
-    setupBackup({ storage, showError });
+    soundboard = createSoundboard({ playback, storage, showError, showSuccess, originalColors, getSettings: () => settings, getHiddenCategories: () => hiddenCategories });
+    setupBackup({ storage, showError, showSuccess });
     languageControl.addEventListener("change", (event) => {
         savedSettings.language = event.target.value;
         applyLanguage(savedSettings.language);

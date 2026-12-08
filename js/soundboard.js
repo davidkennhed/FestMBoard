@@ -7,8 +7,9 @@ window.Bosseboard.getContrastColor = function getContrastColor(red, green, blue)
     return luminance > 0.179 ? "#000" : "#fff";
 };
 
-window.Bosseboard.createSoundboard = function createSoundboard({ playback, storage, showError, originalColors, getSettings, getHiddenCategories }) {
+window.Bosseboard.createSoundboard = function createSoundboard({ playback, storage, showError, showSuccess, originalColors, getSettings, getHiddenCategories }) {
     const { prepareAudioFile, getWaveformData: extractWaveformData, getContrastColor } = window.Bosseboard;
+    const { t } = window.Bosseboard.language;
     const { audioContext, masterGain, playingSounds, playSound, stopSound } = playback;
     const { saveSound } = storage;
     const getWaveformData = (file, points) => extractWaveformData(file, audioContext, points);
@@ -160,6 +161,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
             }
 
             const audio = new Audio(URL.createObjectURL(playbackFile));
+            audio.playbackRate = soundData.playbackRate ?? 1;
 
             const source = audioContext.createMediaElementSource(audio);
             const gainNode = audioContext.createGain();
@@ -173,6 +175,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
                 file: soundData.file,
                 playbackFile: playbackFile,
                 volume: soundData.volume ?? 1,
+                playbackRate: soundData.playbackRate ?? 1,
                 startTime: soundData.startTime,
                 endTime: soundData.endTime,
                 waveform: soundData.waveform,
@@ -411,7 +414,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
                 waveform = await getWaveformData(playbackFile);
             } catch (error) {
                 console.error("Could not read file:", file.name, error);
-                showError(window.Bosseboard.language.t("File can't be read: {0}", file.name));
+                showError(t("Audio file could not be added (it may be corrupted or unsupported): {0}", file.name));
                 continue;
             }
             try {
@@ -430,6 +433,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
             file: file,
             playbackFile: playbackFile,
             volume: 1,
+            playbackRate: 1,
             startTime: 0,
             endTime: null,
             waveform: waveform,
@@ -437,7 +441,7 @@ window.Bosseboard.createSoundboard = function createSoundboard({ playback, stora
             order: soundboard.children.length   // append at the end
         };
 
-        saveSound(sound);
+        saveSound(sound, () => showSuccess(t("Sound added successfully.")));
 
         const audio = new Audio(URL.createObjectURL(playbackFile));
 

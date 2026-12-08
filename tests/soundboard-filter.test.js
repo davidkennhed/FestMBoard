@@ -19,7 +19,10 @@ test("category filtering keeps dividers visible while filtering sounds", () => {
         querySelectorAll() { return []; },
         createElement() { return element(); },
     };
-    const context = { document, window: { Bosseboard: {}, addEventListener() {} } };
+    const context = {
+        document,
+        window: { Bosseboard: { language: { t: text => text } }, addEventListener() {} }
+    };
     vm.runInNewContext(fs.readFileSync("js/soundboard.js", "utf8"), context);
 
     const hiddenCategories = new Set();

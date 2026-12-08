@@ -36,7 +36,7 @@
     --swatch4: #738af2;
     --swatch5: #219ebc;
     --swatch6: #73bf8c;
-    --radius: 3px;
+    --radius: 2px;
     /* --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
     /*--font: "TradeGothic LT Bold", Helvetica, Arial, sans-serif;*/
     --font: "Apple Garamond", Helvetica, Arial, sans-serif;
@@ -52,15 +52,16 @@
     position: fixed;
     inset: 0;
     z-index: 10000;
-    background-color: var(--bg);
     cursor: pointer;
-    transition: opacity 0.4s ease;
 }
 
-#splash {
+#splash .splash-content {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: var(--bg);
 }
 
 /* 70% smaller than full-screen: 30% of the viewport, aspect ratio kept. */
@@ -72,8 +73,42 @@
 }
 
 #splash.splash-hidden {
-    opacity: 0;
     pointer-events: none;
+}
+
+#splash.splash-hidden .splash-content {
+    animation: splashWipeAway 0.9s ease-in forwards;
+}
+
+#splash.splash-hidden .splash-content::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--swatch1);
+    animation: splashWipeCover 0.9s ease-in forwards;
+}
+
+#splash.splash-hidden::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--swatch2);
+    animation: splashWipeSecond 0.5s ease-in 0.4s both;
+}
+
+@keyframes splashWipeCover {
+    from { clip-path: polygon(0 0, 0 0, 0 0); }
+    to { clip-path: polygon(0 0, calc(200vw + 200vh) 0, 0 calc(200vw + 200vh)); }
+}
+
+@keyframes splashWipeAway {
+    from { clip-path: polygon(calc(-100vw - 100vh) 0, 100% 0, 100% 100%, 0 100%, 0 calc(-100vw - 100vh)); }
+    to { clip-path: polygon(calc(100vw + 100vh) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100vw + 100vh)); }
+}
+
+@keyframes splashWipeSecond {
+    from { clip-path: polygon(0 0, calc(-100vw - 100vh) 0, 0 calc(-100vw - 100vh), 0 0); }
+    to { clip-path: polygon(calc(200vw + 200vh) 0, calc(100vw + 100vh) 0, 0 calc(100vw + 100vh), 0 calc(200vw + 200vh)); }
 }
 
 body.intro-pending .toolbar-buttons > button,
@@ -117,8 +152,8 @@ body::before {
     inset: 0;
     z-index: -1;
     background:
-    url("img/yellowstar1.png") -30% 20% / 800px no-repeat,
-    url("img/yellowstar2.png") 120% 100% / 860px no-repeat,
+    url("img/yellowstar1.png") 0% 10% / 30% auto no-repeat,
+    url("img/yellowstar2.png") 100% 100% / 40% auto no-repeat,
     url("img/FestM_logo.png") 50% 50% / 50% auto no-repeat;
     opacity: 0.12;
     pointer-events: none;
@@ -161,7 +196,7 @@ body::before {
 #errorNotifications {
     position: fixed;
     left: 20px;
-    bottom: 20px;
+    top: 20px;
     z-index: 101;
     display: flex;
     flex-direction: column;
@@ -169,25 +204,45 @@ body::before {
     max-width: calc(100vw - 40px);
 }
 
-.error-notification {
+.notification {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    border-radius: 9px;
-    background: var(--card);
+    border-radius: 5px;
     color: var(--text);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     overflow-wrap: anywhere;
+    animation: notificationSlideIn 0.25s ease-out both;
 }
 
-.error-notification button {
+.error-notification {
+    background: oklch(from var(--card) calc(l + 0.02) 0.06 25);
+}
+
+.success-notification {
+    background: oklch(from var(--card) calc(l + 0.02) 0.06 145);
+}
+
+.notification button {
     flex: none;
     padding: 0 3px;
+    margin-left: auto;
     background: transparent;
     color: var(--text);
     font-size: 18px;
     line-height: 1;
+}
+
+@keyframes notificationSlideIn {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notification {
+        animation: none;
+    }
 }
 
 h1, h2, h3, h4, h5, h6, p {
@@ -210,7 +265,7 @@ button,
     padding: 12px 20px;
     margin: 0;
     cursor: pointer;
-    border-radius: 10px;
+    border-radius: var(--radius);
     transition: background-color 0.15s ease, transform 0.05s ease;
 }
 
@@ -614,7 +669,8 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 .settings-option label {
     position: relative;
     display: inline-flex;
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     align-items: center;
     justify-content: center;
     font-family: var(--font-heading);
@@ -631,11 +687,11 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 }
 
 .settings-option label:first-of-type {
-    border-radius: 10px 0 0 10px;
+    border-radius: var(--radius) 0 0 var(--radius);
 }
 
 .settings-option label:last-of-type {
-    border-radius: 0 10px 10px 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
 }
 
 .settings-option input {
@@ -714,6 +770,64 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
     background: var(--panel);
     color: var(--text);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+#deleteDialog {
+    --pad-color: var(--delete-color);
+    width: min(400px, calc(100vw - 40px));
+    padding: 24px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--panel);
+    color: var(--wave-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+#deleteDialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+#deleteDialogTitle {
+    color: inherit;
+    font-family: var(--font-heading);
+    font-size: 20px;
+}
+
+#deleteDialogFilename {
+    margin-top: 12px;
+    color: inherit;
+    font-family: var(--font);
+    font-size: 18px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.delete-dialog-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.delete-dialog-actions button {
+    flex: 1;
+    border: 2px solid var(--delete-color);
+    border-radius: 2px;
+    font-family: var(--font-heading);
+}
+
+#deleteConfirm {
+    background: var(--delete-color);
+    color: var(--delete-ink);
+}
+
+#deleteCancel {
+    background: transparent;
+    border-color: var(--wave-color);
+    color: var(--wave-color);
+}
+
+#deleteDialog button:hover {
+    filter: brightness(0.85);
 }
 
 #colourDialog label {
@@ -834,6 +948,7 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 }
 
 #soundboard.compact {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
     gap: 0;
 }
 
@@ -867,7 +982,7 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 }
 
 .sound-button.playing {
-    --playing-outline: hsl(from var(--swatch1) h s max(l, 78));
+    --playing-outline: hsl(from var(--marker-color) h s max(l, 78));
     z-index: 1;
     box-shadow: 0 0 0 7px var(--playing-outline);
 }
@@ -905,6 +1020,10 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
     color: var(--text);
     border-radius: inherit;
     transition: transform 0.05s ease;
+}
+
+#soundboard.compact .sound-play {
+    padding: 8px;
 }
 
 .sound-button:hover .sound-play {
@@ -1062,6 +1181,7 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 #waveformWrapper { flex: 1; min-width: 0; position: relative; overflow: hidden; }
 
 #waveformZoom {
+    --waveform-control-height: 40px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1070,9 +1190,76 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
     font-size: 13px;
 }
 
+#playbackSpeedControl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+#playbackSpeedValue {
+    flex: none;
+    width: 4em;
+    color: var(--wave-color);
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+#playbackSpeed {
+    -webkit-appearance: none;
+    appearance: none;
+    width: clamp(64px, 12vw, 140px);
+    min-width: 0;
+    height: 12px;
+    margin: 0;
+    background:
+        radial-gradient(circle at 11px 50%, #88888f 0 3px, transparent 3.5px),
+        radial-gradient(circle at 50% 50%, #88888f 0 3px, transparent 3.5px),
+        radial-gradient(circle at calc(100% - 11px) 50%, #88888f 0 3px, transparent 3.5px),
+        #1c1c1e;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#playbackSpeed:focus-visible {
+    outline: 2px solid var(--wave-color);
+    outline-offset: 5px;
+}
+
+#playbackSpeed::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background: var(--wave-color);
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+#playbackSpeed:hover::-webkit-slider-thumb {
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+#playbackSpeed::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--wave-color);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+#playbackSpeed::-moz-range-track {
+    height: 12px;
+    background: transparent;
+}
+
 #waveformZoom button {
     width: 40px;
-    height: 40px;
+    height: var(--waveform-control-height);
     padding: 0;
     background: transparent;
     font-size: 18px;
@@ -1086,7 +1273,7 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 #waveformOverview {
     flex: 1;
     min-width: 0;
-    height: 40px;
+    height: var(--waveform-control-height);
     position: relative;
     overflow: hidden;
     background: rgba(0, 0, 0, 0.25);
@@ -1104,7 +1291,8 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
 /* Keep the pad's hue but force lightness into a band that reads on the dark panel,
    so a black or very dark pad colour still gives a visible waveform. */
 :root,
-#settingsPanel {
+#settingsPanel,
+#deleteDialog {
     --wave-color: hsl(from var(--pad-color, var(--accent)) h s max(clamp(55, l, 78), calc(78 - 0.575 * l)));
 }
 

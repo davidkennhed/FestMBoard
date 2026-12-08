@@ -19,12 +19,13 @@ window.Bosseboard.createStorage = function createStorage(showError) {
         };
     };
 
-    function saveSound(sound) {
+    function saveSound(sound, onComplete) {
         const record = {
             id: sound.id,
             name: sound.name,
             file: sound.file,
             volume: sound.volume,
+            playbackRate: sound.playbackRate,
             startTime: sound.startTime,
             endTime: sound.endTime,
             waveform: sound.waveform,
@@ -37,6 +38,7 @@ window.Bosseboard.createStorage = function createStorage(showError) {
             console.error("Could not save sound:", transaction.error);
             showError(t("Could not save sound: {0}", sound.name));
         };
+        transaction.oncomplete = onComplete;
         transaction.objectStore("sounds").put(record);
     }
 
@@ -60,12 +62,19 @@ window.Bosseboard.createStorage = function createStorage(showError) {
     function importRecords(records, onComplete) {
         const tx = db.transaction("sounds", "readwrite");
         const store = tx.objectStore("sounds");
-        records.forEach((record) => store.put(record));
         tx.oncomplete = onComplete;
-        tx.onerror = () => {
+        tx.onabort = () => {
             console.error("Import failed:", tx.error);
-            showError(t("Import failed: {0}", tx.error));
+            showError(t("Could not import soundboard: {0}", tx.error));
         };
+        try {
+            store.clear();
+            records.forEach((record) => store.put(record));
+        } catch (error) {
+            tx.onabort = null;
+            tx.abort();
+            throw error;
+        }
     }
 
     return { open, saveSound, getAllSounds, saveDivider, deleteRecord, importRecords };
