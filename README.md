@@ -20,7 +20,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Stoppa servern med Ctrl+C i terminalen.
 
 Teckensnitten Annonce och Apple Garamond laddas från mappen `fonts`, så den
-behöver följa med när projektet delas. Apple Garamond finns här i Light och
+behöver följa med när projektet delas. Apple Garamond finns här i Regular och
 Bold; kursiv stil skapas av webbläsaren. Monospace-text använder datorns
 egna teckensnitt. Kontrollera att licenserna tillåter att teckensnittsfilerna
 delas.

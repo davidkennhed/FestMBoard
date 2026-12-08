@@ -7,8 +7,8 @@
 
 @font-face {
     font-family: "Apple Garamond";
-    src: url("fonts/AppleGaramond-Light.ttf") format("truetype");
-    font-weight: 300;
+    src: url("fonts/AppleGaramond.ttf") format("truetype");
+    font-weight: 400;
     font-style: normal;
 }
 
@@ -796,6 +796,10 @@ body:has(#settingsPanel:not([hidden])) .toolbar-buttons {
     font-size: 18px;
     font-weight: 700;
     overflow-wrap: anywhere;
+}
+
+#importDialogMessage {
+    font-weight: 400;
 }
 
 .delete-dialog-actions {
